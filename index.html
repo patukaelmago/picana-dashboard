@@ -4,112 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel Picaña Pulpo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 <style>
-/* VOICE work: una herramienta interna del equipo, ordenada y rápida
-   IDEA la pizarra de la cocina: dos estaciones, cada una con sus comandas (links) y su tablero
-   PICTURE la grilla de accesos de cada local, en su propio campo de color
-   COLOUR blanco + carbón; Picaña rojo brasa #c8361f, Pulpo tinta marina #1f4f8f; ámbar #e8a23a para "pendiente"
-   TYPE Archivo Narrow para títulos, Archivo para texto
-   LAYOUT barra arriba con buscador y filtro; dos bandas a todo el ancho, accesos arriba y datos abajo; en celular, todo en una columna */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#17181a,#eeeeec);--mute:light-dark(#5d6066,#a3a6ab);--line:light-dark(#e2e2df,#2b2d30);--card:light-dark(#ffffff,#1b1c1e);--pic:light-dark(#c8361f,#e0553c);--picbg:light-dark(#fbeee9,#261714);--pul:light-dark(#1f4f8f,#6b9ee0);--pulbg:light-dark(#eaf0f8,#121c2a);--warn:#e8a23a}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* Cada marca tiene su tema: un bloque THEMES en el script con sus colores, fuente y logo.
+   Para sumar una marca nueva (por ejemplo Sucre): agregar su tema en THEMES, su logo en assets/ y su entrada en BRANDS.
+   Los temas de Picaña y Pulpo copian el estilo de sus linktree: fondo azul con degradé, tarjeta crema, botones con borde que se rellenan. */
+:root{--bg:#1b3059;--bg2:#2c477e;--card:#fff7e3;--ink:#1b3059;--soft:rgba(27,48,89,.72);--line:rgba(27,48,89,.18);--warn:#c9821b;--radius:5px;--font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(30px,4.4vw,44px);text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,38px)}
-h3{font-size:17px;letter-spacing:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
-header.band{border-bottom:1px solid var(--line);padding-block:24px}
-.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
-.top p{margin:8px 0 0;color:var(--mute);max-width:60ch}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input[type=search]{font:inherit;font-size:16px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:min(260px,100%)}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{font:600 15px Archivo,sans-serif;height:44px;padding:0 14px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.stat{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;font-size:15px;color:var(--mute)}
-.stat b{font:700 22px "Archivo Narrow",sans-serif;color:var(--ink);margin-right:6px}
+body{min-height:100vh;font:16px/1.5 var(--font);color:var(--card);background:radial-gradient(circle at top,var(--bg2),var(--bg) 70%) fixed;background-color:var(--bg);overflow-x:clip;transition:background .25s}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--card);box-shadow:0 10px 24px rgba(0,0,0,.35);flex:none}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.01em}
+.sub{margin:4px 0 0;opacity:.8;font-size:15px}
+input[type=search]{font:inherit;font-size:16px;height:44px;padding:0 14px;border:2px solid var(--card);border-radius:var(--radius);background:transparent;color:var(--card);width:min(260px,100%)}
+input::placeholder{color:var(--card);opacity:.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}
+.tabs a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 8px;border-radius:var(--radius) var(--radius) 0 0;text-decoration:none;font-weight:700;font-size:17px;color:var(--card);opacity:.7;border:2px solid transparent;border-bottom:0}
+.tabs a img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff}
+.tabs a:hover{opacity:1}
+.tabs a[aria-current=page]{opacity:1;background:var(--card);color:var(--ink)}
+main{background:var(--card);color:var(--ink);border-radius:0 var(--radius) var(--radius) var(--radius);box-shadow:0 18px 40px rgba(0,0,0,.35);padding:clamp(18px,3vw,32px);margin-bottom:28px}
+.stat{display:flex;gap:20px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-bottom:18px}
+.stat b{color:var(--ink);font-size:20px;margin-right:5px}
 .stat .w b{color:var(--warn)}
-.brand{border-top:6px solid var(--c)}
-.brand.pic{--c:var(--pic);--t:var(--picbg)}
-.brand.pul{--c:var(--pul);--t:var(--pulbg)}
-.bhead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
-.bhead h2{color:var(--c)}
-.bhead span{color:var(--mute);font-size:15px}
-.grp{margin-bottom:22px}
-.grp h3{color:var(--mute);font-weight:600;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px}
-.lk{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:14px 16px;border-radius:10px;background:var(--t);color:var(--ink);text-decoration:none;border:1px solid transparent;transition:border-color .15s,transform .15s}
-a.lk:hover{border-color:var(--c);transform:translateY(-1px)}
-.lk strong{font-size:17px;display:flex;justify-content:space-between;gap:8px}
-.lk strong i{font-style:normal;color:var(--c)}
-.lk small{color:var(--mute);font-size:14px;line-height:1.4}
-.lk .tag{align-self:flex-start;margin-top:auto;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--card);color:var(--mute)}
-.lk.todo{background:transparent;border:1px dashed color-mix(in srgb,var(--warn) 70%,transparent)}
-.lk.todo .tag{background:color-mix(in srgb,var(--warn) 22%,var(--card));color:var(--ink)}
-.data{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:6px}
-.panel{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-height:150px}
-.panel .k{font-size:14px;color:var(--mute)}
-.panel .v{font:700 clamp(26px,3vw,34px) "Archivo Narrow",sans-serif;color:color-mix(in srgb,var(--ink) 25%,transparent)}
-.panel .src{margin-top:auto;font-size:13px;color:var(--mute)}
-.spark{height:34px;display:flex;align-items:end;gap:3px}
-.spark i{flex:1;background:color-mix(in srgb,var(--c) 18%,transparent);border-radius:2px 2px 0 0}
-.empty{padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
-footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer ul{margin:6px 0 0;padding-left:18px}
-@media(max-width:600px){.tools{width:100%}input[type=search]{flex:1;width:auto}.lk{min-height:0}}
-@media(prefers-reduced-motion:reduce){.lk{transition:none}}
-.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);padding-inline:max(5vw,16px);position:sticky;top:0;background:var(--bg);z-index:2}
-.tabs a{font:700 clamp(20px,2.6vw,26px) "Archivo Narrow",sans-serif;padding:14px 22px 12px;text-decoration:none;color:var(--mute);border-bottom:5px solid transparent;margin-bottom:-1px;min-height:44px}
-.tabs a.pic[aria-current=page]{color:var(--pic);border-color:var(--pic)}
-.tabs a.pul[aria-current=page]{color:var(--pul);border-color:var(--pul)}
-.tabs a:hover{color:var(--ink)}
-.lk .kind{font-size:13px;font-weight:600;color:var(--c)}
-.note{font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--warn) 22%,var(--card));padding:2px 8px;border-radius:6px;align-self:flex-start}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px 28px}
+h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--soft)}
+.grp{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 14px;border:2px solid var(--ink);border-radius:var(--radius);color:var(--ink);text-decoration:none;transition:background .18s,color .18s,transform .15s,box-shadow .18s}
+.btn i.ic{font-size:24px;flex:none;width:26px;text-align:center}
+.btn .t{display:flex;flex-direction:column;line-height:1.25;flex:1}
+.btn strong{font-size:16px}
+.btn small{font-size:13px;opacity:.75}
+.btn .k{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid currentColor;flex:none;opacity:.85}
+a.btn:hover,a.btn:focus-visible{background:var(--ink);color:var(--card);transform:translateY(-1px);box-shadow:0 10px 20px rgba(0,0,0,.25);outline:none}
+.btn.todo{border-style:dashed;opacity:.75}
+.note{display:block;font-size:12px;color:var(--warn);font-weight:600}
+.data{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.panel{border:2px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.panel .v{font-size:26px;font-weight:700;color:var(--line)}
+.panel .s{margin-top:auto;font-size:13px;color:var(--soft)}
+.empty{padding:16px;border:2px dashed var(--line);border-radius:var(--radius);color:var(--soft)}
+footer{font-size:13px;opacity:.75;padding-bottom:28px}
+input:focus-visible,.tabs a:focus-visible{outline:2px solid var(--card);outline-offset:2px}
+@media(max-width:600px){.tools,input[type=search]{width:100%}.logo{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band">
+<header>
   <div class="wrap">
     <div class="top">
-      <div>
-        <h1>Panel de Picaña y Pulpo</h1>
-        <p>Los admins, links y números de cada local. "Login" es donde cada uno entra con su cuenta; "Público" es lo que ven los clientes.</p>
-      </div>
-      <div class="tools">
-        <input type="search" id="q" placeholder="Buscar en esta pestaña…" aria-label="Buscar un acceso">
-      </div>
+      <div class="brand"><img class="logo" id="logo" alt=""><div><h1 id="title">Panel</h1><p class="sub" id="sub"></p></div></div>
+      <div class="tools"><input type="search" id="q" placeholder="Buscar en esta pestaña…" aria-label="Buscar un acceso"></div>
     </div>
-    <div class="stat" id="stat"></div>
+    <nav class="tabs" id="tabs" aria-label="Marcas"></nav>
   </div>
 </header>
-<nav class="tabs" aria-label="Locales">
-  <a href="#picana" class="pic" data-b="pic">Picaña</a>
-  <a href="#pulpo" class="pul" data-b="pul">Pulpo</a>
-</nav>
-<main id="main"></main>
-<footer class="band">
-  <div class="wrap">
-    <strong>Cómo se arma</strong>
-    <ul>
-      <li>Los recuadros punteados ya están en la lista pero todavía no tienen la URL cargada.</li>
-      <li>Los paneles de datos muestran qué número va y de dónde sale. No hay ningún dato inventado.</li>
-    </ul>
-  </div>
-</footer>
+<div class="wrap"><main id="main"></main></div>
+<footer class="wrap">"Login" es donde cada uno entra con su cuenta. "Público" es lo que ven los clientes. Los paneles de datos todavía no muestran números.</footer>
 <script>
 {
+/* Temas por marca. Para una marca nueva copiá un bloque y cambiá los valores. */
+const THEMES={
+  picana:{bg:"#1b3059",bg2:"#2c477e",card:"#fff7e3",ink:"#1b3059",soft:"rgba(27,48,89,.72)",line:"rgba(27,48,89,.18)",radius:"5px",font:'system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',logo:"assets/picana.png"},
+  pulpo:{bg:"#1b3059",bg2:"#2c477e",card:"#fff7e3",ink:"#1b3059",soft:"rgba(27,48,89,.72)",line:"rgba(27,48,89,.18)",radius:"5px",font:'system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',logo:"assets/pulpo.png"}
+};
+const ICONS={"Admin de la carta":"ri-book-open-line","Carta":"ri-book-open-line","Admin de Elgui":"ri-gift-line","Tienda":"ri-gift-line","Instagram":"ri-instagram-line","Linktree":"ri-links-line","GoatCounter":"ri-bar-chart-line","Recipe Cost Manager":"ri-calculator-line","QR Generator":"ri-qr-code-line"};
 const L=(t,kind,d,url,note)=>({t,kind,d,url:url||"",note:note||""});
 const BRANDS=[
-  {id:"pic",hash:"picana",name:"Picaña",groups:[
+  {id:"pic",hash:"picana",name:"Picaña",sub:"Parrilla · Rosario",theme:"picana",groups:[
     {g:"Carta online",items:[
       L("Admin de la carta","Login","Para cargar y editar el menú.","https://carta-online.com/login"),
       L("Carta","Público","El menú que ven los clientes.","https://carta-online.com/menu/picana")]},
@@ -129,7 +98,7 @@ const BRANDS=[
     {k:"Platos activos en la carta",src:"Carta online"},
     {k:"Pedidos en la tienda",src:"Elgui"}
   ]},
-  {id:"pul",hash:"pulpo",name:"Pulpo",groups:[
+  {id:"pul",hash:"pulpo",name:"Pulpo",sub:"Fish & Sushi · Rosario",theme:"pulpo",groups:[
     {g:"Carta online",items:[
       L("Admin de la carta","Login","Para cargar y editar el menú.","https://carta-online.com/login"),
       L("Carta","Público","El menú que ven los clientes.","https://carta-online.com/menu/pulpo")]},
@@ -150,28 +119,33 @@ const BRANDS=[
     {k:"Pedidos en la tienda",src:"Elgui"}
   ]}
 ];
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const q=document.getElementById("q"),main=document.getElementById("main"),stat=document.getElementById("stat");
+const $=id=>document.getElementById(id);
+const q=$("q"),main=$("main");
 const cur=()=>{let h="";try{h=location.hash.slice(1)}catch(e){}return BRANDS.find(b=>b.hash===h)||BRANDS[0]};
-const card=it=>{
-  const live=!!it.url;
-  const body=`<span class="kind">${esc(it.kind)}</span><strong>${esc(it.t)}${live?"<i aria-hidden=true>↗</i>":""}</strong><small>${esc(it.d)}</small>${it.note?`<span class="note">${esc(it.note)}</span>`:""}<span class="tag">${live?"Abrir":"Falta la URL"}</span>`;
-  return live?`<a class="lk" href="${esc(it.url)}" target="_blank" rel="noopener">${body}</a>`:`<div class="lk todo">${body}</div>`;
+const applyTheme=b=>{
+  const t=THEMES[b.theme]||THEMES.picana,r=document.documentElement.style;
+  ["bg","bg2","card","ink","soft","line","radius","font"].forEach(k=>r.setProperty("--"+k,t[k]));
+  $("logo").src=t.logo;$("logo").alt="Logo de "+b.name;
+  $("title").textContent=b.name;$("sub").textContent=b.sub||"";
+  document.title="Panel · "+b.name;
 };
-const spark=()=>`<div class="spark" aria-hidden="true">${[5,7,6,9,8,11,10].map(h=>`<i style="height:${h*3}px"></i>`).join("")}</div>`;
+$("tabs").innerHTML=BRANDS.map(b=>`<a href="#${esc(b.hash)}" data-b="${esc(b.id)}"><img src="${esc((THEMES[b.theme]||{}).logo||"")}" alt="">${esc(b.name)}</a>`).join("");
+const btn=it=>{
+  const live=!!it.url,ic=ICONS[it.t]||"ri-external-link-line";
+  const inner=`<i class="ic ${ic}" aria-hidden="true"></i><span class="t"><strong>${esc(it.t)}</strong><small>${esc(it.d)}</small>${it.note?`<span class="note">${esc(it.note)}</span>`:""}${live?"":`<span class="note">Falta la URL</span>`}</span><span class="k">${esc(it.kind)}</span>`;
+  return live?`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="btn todo">${inner}</div>`;
+};
 const render=()=>{
   const b=cur(),term=q.value.trim().toLowerCase();
+  applyTheme(b);
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.b===b.id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   const match=it=>!term||(it.t+" "+it.d+" "+it.kind).toLowerCase().includes(term);
   const all=b.groups.flatMap(g=>g.items),todo=all.filter(i=>!i.url).length;
-  stat.innerHTML=`<span><b>${all.length}</b>accesos de ${esc(b.name)}</span><span class="w"><b>${todo}</b>sin URL todavía</span>`;
-  const groups=b.groups.map(g=>{
-    const its=g.items.filter(match);
-    if(!its.length)return"";
-    return `<div class="grp"><h3>${esc(g.g)}</h3><div class="grid">${its.map(card).join("")}</div></div>`;
-  }).join("");
-  const data=term?"":`<div class="grp"><h3>Datos</h3><div class="data">${b.data.map(d=>`<div class="panel"><span class="k">${esc(d.k)}</span><span class="v">Sin conectar</span>${spark()}<span class="src">De: ${esc(d.src)}</span></div>`).join("")}</div></div>`;
-  main.innerHTML=`<section class="band brand ${b.id}"><div class="wrap">${groups||`<div class="empty">Ningún acceso coincide con “${esc(q.value)}”.</div>`}${data}</div></section>`;
+  const groups=b.groups.map(g=>{const its=g.items.filter(match);return its.length?`<div class="grp"><h3>${esc(g.g)}</h3>${its.map(btn).join("")}</div>`:""}).join("");
+  const data=term?"":`<div class="data"><h3>Datos</h3><div class="panels">${b.data.map(d=>`<div class="panel"><span>${esc(d.k)}</span><span class="v">Sin conectar</span><span class="s">De: ${esc(d.src)}</span></div>`).join("")}</div></div>`;
+  main.innerHTML=`<div class="stat"><span><b>${all.length}</b>accesos</span>${todo?`<span class="w"><b>${todo}</b>sin URL</span>`:""}</div>${groups?`<div class="cols">${groups}</div>`:`<div class="empty">Ningún acceso coincide con “${esc(q.value)}”.</div>`}${data}`;
 };
 window.addEventListener("hashchange",render);
 q.addEventListener("input",render);
