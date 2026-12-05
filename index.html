@@ -52,6 +52,18 @@ a.btn:hover,a.btn:focus-visible{background:var(--ink);color:var(--card);transfor
 .note{display:block;font-size:12px;color:var(--warn);font-weight:600}
 .data{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{border:2px solid var(--ink);border-radius:var(--radius);padding:12px 14px}
+.kpi b{display:block;font-size:clamp(26px,5vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--soft)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:14px;border-radius:3px;background:var(--line)}
+.bar .fl{height:100%;border-radius:3px;background:var(--ink);min-width:2px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.dh a{font-size:13px;color:var(--ink)}
+.muted{font-size:13px;color:var(--soft);margin:8px 0 0}
 .panel{border:2px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:6px;min-height:120px}
 .panel .v{font-size:26px;font-weight:700;color:var(--line)}
 .panel .s{margin-top:auto;font-size:13px;color:var(--soft)}
@@ -73,7 +85,7 @@ input:focus-visible,.tabs a:focus-visible{outline:2px solid var(--card);outline-
   </div>
 </header>
 <div class="wrap"><main id="main"></main></div>
-<footer class="wrap">"Login" es donde cada uno entra con su cuenta. "Público" es lo que ven los clientes. Los paneles de datos todavía no muestran números.</footer>
+<footer class="wrap">"Login" es donde cada uno entra con su cuenta. "Público" es lo que ven los clientes. Los datos salen de GoatCounter y se actualizan al abrir la pestaña.</footer>
 <script>
 {
 /* Temas por marca. Para una marca nueva copiá un bloque y cambiá los valores. */
@@ -99,11 +111,7 @@ const BRANDS=[
     {g:"Herramientas",items:[
       L("Recipe Cost Manager","App","Costeo de recetas. Cada uno entra con su cuenta.","https://recipe-cost-manager-d00ed.web.app/"),
       L("QR Generator","App","Para generar los QR.","https://creadorqr.github.io/")]}
-  ],data:[
-    {k:"Visitas de la semana",src:"GoatCounter de Picaña"},
-    {k:"Platos activos en la carta",src:"Carta online"},
-    {k:"Pedidos en la tienda",src:"Elgui"}
-  ]},
+  ],goat:{site:"https://picania.goatcounter.com",clicks:[["click-reservas","Reservas"],["click-carta","Carta"],["click-whatsapp","WhatsApp"],["click-instagram","Instagram"],["click-ubicacion","Ubicación"],["click-giftcards","Gift cards"]]}},
   {id:"pul",hash:"pulpo",name:"Pulpo",sub:"Fish & Sushi · Rosario",theme:"pulpo",groups:[
     {g:"Carta online",items:[
       L("Admin de la carta","Login","Para cargar y editar el menú.","https://carta-online.com/login"),
@@ -119,11 +127,7 @@ const BRANDS=[
     {g:"Herramientas",items:[
       L("Recipe Cost Manager","App","Costeo de recetas. Cada uno entra con su cuenta.","https://recipe-cost-manager-d00ed.web.app/"),
       L("QR Generator","App","Para generar los QR.","https://creadorqr.github.io/")]}
-  ],data:[
-    {k:"Visitas de la semana",src:"GoatCounter de Pulpo"},
-    {k:"Platos activos en la carta",src:"Carta online"},
-    {k:"Pedidos en la tienda",src:"Elgui"}
-  ]}
+  ],goat:{site:"https://pulpo.goatcounter.com",clicks:[["click-pedido","Pedidos"],["click-carta","Carta"],["click-whatsapp","WhatsApp"],["click-instagram","Instagram"],["click-ubicacion","Ubicación"],["click-giftcards","Gift cards"]]}}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -143,6 +147,30 @@ const btn=it=>{
   const inner=`<i class="ic ${ic}" aria-hidden="true"></i><span class="t"><strong>${esc(it.t)}</strong><small>${esc(it.d)}</small>${it.note?`<span class="note">${esc(it.note)}</span>`:""}${live?"":`<span class="note">Falta la URL</span>`}</span><span class="k">${esc(it.kind)}</span>`;
   return live?`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="btn todo">${inner}</div>`;
 };
+const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const cache={};
+const count=async(site,path,days)=>{
+  const key=site+path+days;if(cache[key]&&Date.now()-cache[key].t<120000)return cache[key].v;
+  const r=await fetch(`${site}/counter/${encodeURIComponent(path)}.json?start=${day(days)}`);
+  if(r.status===404){cache[key]={t:Date.now(),v:0};return 0}
+  if(!r.ok)throw new Error(r.status);
+  const v=parseInt(String((await r.json()).count).replace(/\D/g,""),10)||0;cache[key]={t:Date.now(),v};return v;
+};
+const fmt=n=>n.toLocaleString("es-AR");
+const loadGoat=async b=>{
+  const id=b.id,g=b.goat;
+  try{
+    const [k0,k7,k30,clicks]=await Promise.all([count(g.site,"TOTAL",0),count(g.site,"TOTAL",7),count(g.site,"TOTAL",30),Promise.all(g.clicks.map(([e])=>count(g.site,e,30)))]);
+    if(cur().id!==id)return;
+    [[0,k0],[7,k7],[30,k30]].forEach(([k,v])=>{const el=main.querySelector(`[data-k="${k}"]`);if(el)el.textContent=fmt(v)});
+    const max=Math.max(1,...clicks);
+    main.querySelectorAll("#bars .bar").forEach((row,i)=>{row.querySelector(".fl").style.width=(clicks[i]/max*100)+"%";row.querySelector(".n").textContent=fmt(clicks[i])});
+  }catch(e){
+    if(cur().id!==id)return;
+    main.querySelectorAll("[data-k],#bars .n").forEach(el=>el.textContent="–");
+    const m=main.querySelector("#gmsg");if(m)m.textContent="No se pudieron traer los datos de GoatCounter. Probá recargar.";
+  }
+};
 const render=()=>{
   const b=cur(),term=q.value.trim().toLowerCase();
   applyTheme(b);
@@ -150,8 +178,9 @@ const render=()=>{
   const match=it=>!term||(it.t+" "+it.d+" "+it.kind).toLowerCase().includes(term);
   const all=b.groups.flatMap(g=>g.items),todo=all.filter(i=>!i.url).length;
   const groups=b.groups.map(g=>{const its=g.items.filter(match);return its.length?`<div class="grp"><h3>${esc(g.g)}</h3>${its.map(btn).join("")}</div>`:""}).join("");
-  const data=term?"":`<div class="data"><h3>Datos</h3><div class="panels">${b.data.map(d=>`<div class="panel"><span>${esc(d.k)}</span><span class="v">Sin conectar</span><span class="s">De: ${esc(d.src)}</span></div>`).join("")}</div></div>`;
+  const data=term||!b.goat?"":`<div class="data"><div class="dh"><h3>Movimiento del linktree</h3><a href="${esc(b.goat.site)}" target="_blank" rel="noopener">Ver todo en GoatCounter ↗</a></div><div class="kpis"><div class="kpi"><b data-k="0">…</b><span>Hoy</span></div><div class="kpi"><b data-k="7">…</b><span>Últimos 7 días</span></div><div class="kpi"><b data-k="30">…</b><span>Últimos 30 días</span></div></div><h3>Clics por botón, últimos 30 días</h3><div class="bars" id="bars">${b.goat.clicks.map(([e,l])=>`<div class="bar"><span>${esc(l)}</span><div class="tr"><div class="fl" style="width:0"></div></div><span class="n">…</span></div>`).join("")}</div><p class="muted" id="gmsg">Visitas y clics según GoatCounter.</p></div>`;
   main.innerHTML=`<div class="stat"><span><b>${all.length}</b>accesos</span>${todo?`<span class="w"><b>${todo}</b>sin URL</span>`:""}</div>${groups?`<div class="cols">${groups}</div>`:`<div class="empty">Ningún acceso coincide con “${esc(q.value)}”.</div>`}${data}`;
+  if(!term&&b.goat)loadGoat(b);
 };
 window.addEventListener("hashchange",render);
 q.addEventListener("input",render);
