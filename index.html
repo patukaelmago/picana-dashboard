@@ -108,22 +108,23 @@ footer ul{margin:6px 0 0;padding-left:18px}
 <script>
 {
 const L=(t,kind,d,url,note)=>({t,kind,d,url:url||"",note:note||""});
+const V="Deducida del código, confirmar que abre";
 const BRANDS=[
   {id:"pic",hash:"picana",name:"Picaña",groups:[
     {g:"Carta online",items:[
-      L("Admin de la carta","Login","Para cargar y editar el menú."),
-      L("Carta","Público","El menú que ven los clientes.")]},
+      L("Admin de la carta","Login","Para cargar y editar el menú.","https://carta-online.com/login"),
+      L("Carta","Público","El menú que ven los clientes.","https://carta-online.com/menu/picana")]},
     {g:"Elgui",items:[
-      L("Admin de Elgui","Login","Para gestionar la tienda."),
-      L("Tienda","Público","La tienda que ven los clientes.")]},
+      L("Admin de Elgui","Login","Para gestionar la tienda de gift cards.","https://elgui-2ccef.web.app/#/admin",V),
+      L("Tienda","Público","La tienda que ven los clientes.","https://elgui-2ccef.web.app/#/shop/picania")]},
     {g:"Redes",items:[
-      L("Instagram","Público","Cuenta de Picaña."),
-      L("Linktree","Público","Los links de la bio.")]},
+      L("Instagram","Público","@picaniarosario","https://www.instagram.com/picaniarosario/"),
+      L("Linktree","Público","Los links de la bio.","https://picania-rosario.github.io/picania.github.io/")]},
     {g:"Métricas",items:[
-      L("GoatCounter","Login","Visitas del linktree y las páginas.")]},
+      L("GoatCounter","Login","Visitas y clics del linktree.","https://picania.goatcounter.com/")]},
     {g:"Herramientas",items:[
-      L("Recipe Cost Manager","App","Costeo de recetas. Cada uno entra con su cuenta."),
-      L("QR Generator","App","Para generar los QR.")]}
+      L("Recipe Cost Manager","App","Costeo de recetas. Cada uno entra con su cuenta.","https://recipe-cost-manager-d00ed.web.app/",V),
+      L("QR Generator","App","Para generar los QR.","https://creadorqr.github.io/")]}
   ],data:[
     {k:"Visitas de la semana",src:"GoatCounter de Picaña"},
     {k:"Platos activos en la carta",src:"Carta online"},
@@ -131,19 +132,19 @@ const BRANDS=[
   ]},
   {id:"pul",hash:"pulpo",name:"Pulpo",groups:[
     {g:"Carta online",items:[
-      L("Admin de la carta","Login","Para cargar y editar el menú."),
-      L("Carta","Público","El menú que ven los clientes.")]},
+      L("Admin de la carta","Login","Para cargar y editar el menú.","https://carta-online.com/login"),
+      L("Carta","Público","El menú que ven los clientes.","https://carta-online.com/menu/pulpo")]},
     {g:"Elgui",items:[
-      L("Admin de Elgui","Login","Para gestionar la tienda."),
-      L("Tienda","Público","La tienda que ven los clientes.")]},
+      L("Admin de Elgui","Login","Para gestionar la tienda de gift cards.","https://elgui-2ccef.web.app/#/admin",V),
+      L("Tienda","Público","La tienda que ven los clientes.","https://elgui-2ccef.web.app/#/shop/pulpo")]},
     {g:"Redes",items:[
-      L("Instagram","Público","Cuenta de Pulpo."),
-      L("Linktree","Público","Los links de la bio.")]},
+      L("Instagram","Público","@pulposushi","https://www.instagram.com/pulposushi/"),
+      L("Linktree","Público","Los links de la bio.","https://pulposushi.github.io/pulpolinks/")]},
     {g:"Métricas",items:[
-      L("GoatCounter","Login","Visitas del linktree de Pulpo.","","Falta conectar el linktree con GoatCounter")]},
+      L("GoatCounter","Login","Visitas y clics del linktree de Pulpo.","","Falta conectar el linktree con GoatCounter")]},
     {g:"Herramientas",items:[
-      L("Recipe Cost Manager","App","Costeo de recetas. Cada uno entra con su cuenta."),
-      L("QR Generator","App","Para generar los QR.")]}
+      L("Recipe Cost Manager","App","Costeo de recetas. Cada uno entra con su cuenta.","https://recipe-cost-manager-d00ed.web.app/",V),
+      L("QR Generator","App","Para generar los QR.","https://creadorqr.github.io/")]}
   ],data:[
     {k:"Visitas de la semana",src:"GoatCounter de Pulpo (pendiente)"},
     {k:"Platos activos en la carta",src:"Carta online"},
