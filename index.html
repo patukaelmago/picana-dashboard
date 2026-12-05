@@ -111,7 +111,7 @@ const BRANDS=[
     {g:"Herramientas",items:[
       L("Recipe Cost Manager","App","Costeo de recetas. Cada uno entra con su cuenta.","https://recipe-cost-manager-d00ed.web.app/"),
       L("QR Generator","App","Para generar los QR.","https://creadorqr.github.io/")]}
-  ],goat:{site:"https://picania.goatcounter.com",clicks:[["click-reservas","Reservas"],["click-carta","Carta"],["click-whatsapp","WhatsApp"],["click-instagram","Instagram"],["click-ubicacion","Ubicación"],["click-giftcards","Gift cards"]]}},
+  ],data:[{k:"Platos activos en la carta",src:"Carta online"},{k:"Pedidos en la tienda",src:"Elgui"}],goat:{site:"https://picania.goatcounter.com",clicks:[["click-reservas","Reservas"],["click-carta","Carta"],["click-whatsapp","WhatsApp"],["click-instagram","Instagram"],["click-ubicacion","Ubicación"],["click-giftcards","Gift cards"]]}},
   {id:"pul",hash:"pulpo",name:"Pulpo",sub:"Fish & Sushi · Rosario",theme:"pulpo",groups:[
     {g:"Carta online",items:[
       L("Admin de la carta","Login","Para cargar y editar el menú.","https://carta-online.com/login"),
@@ -127,7 +127,7 @@ const BRANDS=[
     {g:"Herramientas",items:[
       L("Recipe Cost Manager","App","Costeo de recetas. Cada uno entra con su cuenta.","https://recipe-cost-manager-d00ed.web.app/"),
       L("QR Generator","App","Para generar los QR.","https://creadorqr.github.io/")]}
-  ],goat:{site:"https://pulpo.goatcounter.com",clicks:[["click-pedido","Pedidos"],["click-carta","Carta"],["click-whatsapp","WhatsApp"],["click-instagram","Instagram"],["click-ubicacion","Ubicación"],["click-giftcards","Gift cards"]]}}
+  ],data:[{k:"Platos activos en la carta",src:"Carta online"},{k:"Pedidos en la tienda",src:"Elgui"}],goat:{site:"https://pulpo.goatcounter.com",clicks:[["click-pedido","Pedidos"],["click-carta","Carta"],["click-whatsapp","WhatsApp"],["click-instagram","Instagram"],["click-ubicacion","Ubicación"],["click-giftcards","Gift cards"]]}}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -178,7 +178,7 @@ const render=()=>{
   const match=it=>!term||(it.t+" "+it.d+" "+it.kind).toLowerCase().includes(term);
   const all=b.groups.flatMap(g=>g.items),todo=all.filter(i=>!i.url).length;
   const groups=b.groups.map(g=>{const its=g.items.filter(match);return its.length?`<div class="grp"><h3>${esc(g.g)}</h3>${its.map(btn).join("")}</div>`:""}).join("");
-  const data=term||!b.goat?"":`<div class="data"><div class="dh"><h3>Movimiento del linktree</h3><a href="${esc(b.goat.site)}" target="_blank" rel="noopener">Ver todo en GoatCounter ↗</a></div><div class="kpis"><div class="kpi"><b data-k="0">…</b><span>Hoy</span></div><div class="kpi"><b data-k="7">…</b><span>Últimos 7 días</span></div><div class="kpi"><b data-k="30">…</b><span>Últimos 30 días</span></div></div><h3>Clics por botón, últimos 30 días</h3><div class="bars" id="bars">${b.goat.clicks.map(([e,l])=>`<div class="bar"><span>${esc(l)}</span><div class="tr"><div class="fl" style="width:0"></div></div><span class="n">…</span></div>`).join("")}</div><p class="muted" id="gmsg">Visitas y clics según GoatCounter.</p></div>`;
+  const data=term||!b.goat?"":`<div class="data"><div class="dh"><h3>Movimiento del linktree</h3><a href="${esc(b.goat.site)}" target="_blank" rel="noopener">Ver todo en GoatCounter ↗</a></div><div class="kpis"><div class="kpi"><b data-k="0">…</b><span>Hoy</span></div><div class="kpi"><b data-k="7">…</b><span>Últimos 7 días</span></div><div class="kpi"><b data-k="30">…</b><span>Últimos 30 días</span></div></div><h3>Clics por botón, últimos 30 días</h3><div class="bars" id="bars">${b.goat.clicks.map(([e,l])=>`<div class="bar"><span>${esc(l)}</span><div class="tr"><div class="fl" style="width:0"></div></div><span class="n">…</span></div>`).join("")}</div><p class="muted" id="gmsg">Visitas y clics según GoatCounter.</p></div>`+(term||!b.data?"":`<div class="data"><h3>Datos</h3><div class="panels">${b.data.map(d=>`<div class="panel"><span>${esc(d.k)}</span><span class="v">Sin conectar</span><span class="s">De: ${esc(d.src)}</span></div>`).join("")}</div></div>`);
   main.innerHTML=`<div class="stat"><span><b>${all.length}</b>accesos</span>${todo?`<span class="w"><b>${todo}</b>sin URL</span>`:""}</div>${groups?`<div class="cols">${groups}</div>`:`<div class="empty">Ningún acceso coincide con “${esc(q.value)}”.</div>`}${data}`;
   if(!term&&b.goat)loadGoat(b);
 };
